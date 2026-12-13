@@ -4,6 +4,26 @@
  */
 
 /* ==========================================================================
+   Medium screens — prevent search box overlap (max-width: 900px)
+   ========================================================================== */
+@media (max-width: 900px) and (min-width: 769px) {
+  .search-form-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+
+  .search-form-grid .search-input-group:first-child {
+    grid-column: span 2;
+  }
+
+  .search-btn {
+    grid-column: span 2;
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* ==========================================================================
    Large Desktops / Wide screens (max-width: 1280px)
    ========================================================================== */
 @media (max-width: 1280px) {
@@ -22,7 +42,7 @@
     --gap-grid: 1.25rem;
   }
 
-  /* Search form: stack keyword full-width, keep other two side-by-side */
+  /* Search form: keyword full-width top row, location + type side by side, button full-width */
   .search-form-grid {
     grid-template-columns: 1fr 1fr;
     gap: var(--space-2);
@@ -35,7 +55,8 @@
   .search-btn {
     grid-column: span 2;
     width: 100%;
-    min-height: 44px;
+    min-height: 48px;
+    min-width: unset;
   }
 
   /* Section titles scale down */
@@ -118,10 +139,28 @@
   }
 
   .nav-link {
+    font-family: var(--font-heading);
     font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
     width: 100%;
-    padding: var(--space-3) 0;
+    padding: var(--space-3) var(--space-2);
+    border-radius: 0;
     border-bottom: 1px solid var(--color-slate-100);
+    letter-spacing: 0.01em;
+  }
+
+  .nav-link::before {
+    display: none;
+  }
+
+  .nav-link.active {
+    background-color: transparent;
+    border-left: 3px solid var(--color-primary);
+    padding-left: calc(var(--space-2) - 3px);
+  }
+
+  .nav-link.active::after {
+    display: none;
   }
 
   .nav-link:last-child {
@@ -135,6 +174,9 @@
     gap: var(--space-3);
     padding-top: var(--space-4);
     border-top: 1px solid var(--border-subtle);
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
   }
 
   .nav-actions .btn {
@@ -168,9 +210,13 @@
   }
 
   /* ---- Search Box: Full-stack on mobile ---- */
+  .search-container-box {
+    padding: var(--space-3);
+  }
+
   .search-form-grid {
     grid-template-columns: 1fr;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
   .search-form-grid .search-input-group:first-child {
@@ -181,6 +227,7 @@
     grid-column: span 1;
     width: 100%;
     min-height: 48px;
+    min-width: unset;
   }
 
   /* ---- Stats Strip: 2 × 2 ---- */
@@ -542,11 +589,22 @@
 }
 
 /* ==========================================================================
+   Reduced Motion Preference
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-video {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    Print Media
    ========================================================================== */
 @media print {
   .site-header,
   .nav-toggle-btn,
+  .hero-video-bg,
+  .hero-background-pattern,
   .search-container-box,
   .search-chips-wrapper,
   .portal-sidebar,
@@ -557,6 +615,25 @@
   .perks-section,
   .site-footer {
     display: none !important;
+  }
+
+  .hero-section {
+    background: none !important;
+    color: #000;
+    border-bottom: 1px solid #ccc;
+    padding: 1rem 0;
+  }
+
+  .hero-title,
+  .hero-subtitle,
+  .stat-value,
+  .stat-label {
+    color: #000 !important;
+    text-shadow: none !important;
+  }
+
+  .hero-title .text-gradient {
+    -webkit-text-fill-color: #000;
   }
 
   .portal-layout {
