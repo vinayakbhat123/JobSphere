@@ -9,7 +9,7 @@
   <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 
   <!-- Modular CSS Architecture -->
   <link rel="stylesheet" href="css/variables.css">
@@ -68,9 +68,23 @@
   </header>
 
   <!-- ==========================================================================
-       Hero & Advanced Search Section
+       Hero & Advanced Search Section (Background Video Behind Headline)
        ========================================================================== -->
   <section class="hero-section">
+    <div class="hero-video-bg" aria-hidden="true">
+      <video
+        class="hero-bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="assets/hero-bg-poster.png"
+      >
+        <source src="assets/hero-bg-video.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay"></div>
+    </div>
     <div class="hero-background-pattern"></div>
     <div class="container hero-content">
       
@@ -103,12 +117,12 @@
           </div>
 
           <!-- Location Dropdown/Input -->
-          <div class="search-input-group">
+          <div class="search-input-group location-input-group">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
               <circle cx="12" cy="10" r="3"></circle>
             </svg>
-            <select name="location" class="search-select" aria-label="Select preferred location">
+            <select name="location" id="location-select" class="search-select" aria-label="Select preferred location">
               <option value="">Anywhere (India & Remote)</option>
               <option value="remote" selected>Remote (India / Global)</option>
               <option value="blr">Bengaluru, KA</option>
@@ -119,6 +133,13 @@
               <option value="sf">San Francisco, CA</option>
               <option value="london">London, UK</option>
             </select>
+            <button type="button" id="geo-btn" class="geo-detect-btn" title="Detect my location" aria-label="Auto-detect my location">
+              <svg id="geo-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+            </button>
           </div>
 
           <!-- Job Type Dropdown -->
@@ -1233,5 +1254,6 @@
     </div>
   </footer>
 
+  <script src="js/geolocation.js"></script>
 </body>
 </html>
