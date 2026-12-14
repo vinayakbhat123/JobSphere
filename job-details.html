@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore detailed job responsibilities, compensation, skills, and apply directly on JobSphere.">
+  <title>Job Details | JobSphere</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/details.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-label="Toggle navigation menu">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="JobSphere Home">
+        <div class="brand-icon-wrapper">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <span class="brand-name">Job<span>Sphere</span></span>
+      </a>
+
+      <div class="nav-container">
+        <nav class="nav-menu" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="index.html#jobs" class="nav-link active">Jobs</a>
+          <a href="index.html#companies" class="nav-link">Companies</a>
+          <a href="index.html#why-us" class="nav-link">About</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="index.html#jobs" class="btn btn-primary btn-sm">Browse Jobs</a>
+          <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+          <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+      </div>
+
+      <label for="nav-toggle" class="nav-toggle-btn" aria-label="Open Navigation Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </label>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" style="padding-top: 0;">
+
+    <!-- Dynamic Job Details Content -->
+    <div id="job-details-content">
+      <section class="details-hero-band">
+        <div class="container">
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="index.html#jobs">All Jobs</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#companies" id="jd-bc-company">Company</a>
+            <span aria-hidden="true">/</span>
+            <span class="breadcrumb-current" id="jd-bc-title">Role Details</span>
+          </nav>
+
+          <div class="details-header-flex">
+            <div class="details-identity">
+              <a href="#" id="jd-company-logo" class="details-logo-lg" aria-label="View company profile">JS</a>
+              <div>
+                <div class="details-eyebrow-row">
+                  <a href="#" id="jd-company-name" class="details-company-link">Company Name</a>
+                  <span class="details-category-pill" id="jd-category">Category</span>
+                </div>
+                <h1 class="details-page-title" id="jd-job-title">Loading Role...</h1>
+                <div class="job-badges-row">
+                  <span class="badge badge-salary" id="jd-salary">Salary</span>
+                  <span class="badge badge-remote" id="jd-workplace">Remote</span>
+                  <span class="badge badge-type" id="jd-job-type">Full-Time</span>
+                  <span class="badge badge-featured" id="jd-highlight" hidden>Featured</span>
+                  <span class="badge badge-location" id="jd-location">Location</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="details-header-actions">
+              <button type="button" class="btn btn-save-role" id="jd-save-btn" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span class="jd-save-label">Save Role</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-lg" id="jd-apply-btn" data-jd-apply>Apply Now</button>
+            </div>
+          </div>
+
+          <div class="details-applied-banner" id="jd-applied-status" role="status" hidden></div>
+        </div>
+      </section>
+
+      <div class="container" style="padding-top: var(--space-8);">
+        <div class="details-layout">
+
+          <!-- Left Primary Column -->
+          <div class="details-main-col">
+
+            <!-- Role Snapshot Facts -->
+            <section class="details-card" aria-label="Role overview facts">
+              <h2 class="details-section-title">Role Snapshot</h2>
+              <div class="meta-facts-grid">
+                <div class="meta-fact-item">
+                  <span class="meta-fact-label">Experience Required</span>
+                  <span class="meta-fact-value" id="jd-experience">—</span>
+                </div>
+                <div class="meta-fact-item">
+                  <span class="meta-fact-label">Vacancies</span>
+                  <span class="meta-fact-value" id="jd-vacancies">—</span>
+                </div>
+                <div class="meta-fact-item">
+                  <span class="meta-fact-label">Posted Date</span>
+                  <span class="meta-fact-value" id="jd-posted-date">—</span>
+                </div>
+                <div class="meta-fact-item">
+                  <span class="meta-fact-label">Application Deadline</span>
+                  <span class="meta-fact-value" id="jd-deadline">—</span>
+                </div>
+                <div class="meta-fact-item">
+                  <span class="meta-fact-label">Job Reference ID</span>
+                  <span class="meta-fact-value" id="jd-job-id">—</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Description -->
+            <section class="details-card">
+              <h2 class="details-section-title">About the Role</h2>
+              <p class="details-prose" id="jd-description"></p>
+            </section>
+
+            <!-- Responsibilities -->
+            <section class="details-card">
+              <h2 class="details-section-title">Roles &amp; Responsibilities</h2>
+              <ul class="details-list" id="jd-responsibilities"></ul>
+            </section>
+
+            <!-- Skills -->
+            <section class="details-card">
+              <h2 class="details-section-title">Required Skills</h2>
+              <h3 class="details-subsection-title" style="margin-top: 0;">Technical Skills</h3>
+              <div class="card-skills-row" id="jd-tech-skills"></div>
+
+              <div id="jd-soft-skills-section">
+                <h3 class="details-subsection-title">Soft Skills &amp; Core Competencies</h3>
+                <div class="card-skills-row" id="jd-soft-skills"></div>
+              </div>
+            </section>
+
+            <!-- Qualifications -->
+            <section class="details-card">
+              <h2 class="details-section-title">Educational Qualifications</h2>
+              <ul class="details-list" id="jd-qualifications"></ul>
+            </section>
+
+            <!-- Benefits -->
+            <section class="details-card">
+              <h2 class="details-section-title">Employee Benefits &amp; Perks</h2>
+              <ul class="details-list" id="jd-benefits"></ul>
+            </section>
+
+          </div>
+
+          <!-- Right Sticky Sidebar -->
+          <aside class="details-sidebar-col" aria-label="Apply and company summary">
+            <div class="details-card">
+              <h2 class="details-section-title">Ready to Apply?</h2>
+              <p class="sidebar-company-desc">
+                Your application goes directly to the hiring engineering team with zero recruiter spam.
+              </p>
+              <button type="button" class="btn btn-primary btn-full" id="jd-apply-sidebar-btn" data-jd-apply>Apply Now</button>
+              <a href="index.html#jobs" class="btn btn-outline btn-full" style="margin-top: var(--space-3);">← Back to All Jobs</a>
+            </div>
+
+            <div class="details-card">
+              <h2 class="details-section-title">About the Company</h2>
+              <div class="sidebar-company-head">
+                <div class="company-avatar" id="jd-side-company-logo">JS</div>
+                <div>
+                  <h3 class="company-card-title" id="jd-side-company-name">Company</h3>
+                  <span class="company-card-industry" id="jd-side-company-industry">Industry</span>
+                </div>
+              </div>
+              <p class="sidebar-company-desc" id="jd-side-company-desc"></p>
+              <div class="sidebar-company-stats">
+                <div class="sidebar-company-stat-row">
+                  <span>Location</span>
+                  <strong id="jd-side-company-loc">—</strong>
+                </div>
+                <div class="sidebar-company-stat-row">
+                  <span>Company Size</span>
+                  <strong id="jd-side-company-size">—</strong>
+                </div>
+                <div class="sidebar-company-stat-row">
+                  <span>Open Roles</span>
+                  <strong id="jd-side-company-jobs-count">—</strong>
+                </div>
+              </div>
+              <a href="#" class="btn btn-outline btn-full" id="jd-company-profile-link" data-jd-company-link>View Company Profile</a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Job Not Found State -->
+    <section class="container" id="job-not-found" style="padding-top: var(--space-12);" hidden>
+      <div class="not-found-card">
+        <div class="not-found-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <h1 class="not-found-title">Job Not Found</h1>
+        <p class="not-found-desc" id="jd-missing-id">
+          The requested job posting could not be found or may have been removed from Local Storage.
+        </p>
+        <div class="not-found-actions">
+          <a href="index.html#jobs" class="btn btn-primary">Return to Job Listings</a>
+          <a href="index.html#companies" class="btn btn-outline">Browse Companies</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand">
+            <div class="brand-icon-wrapper">
+              <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <span class="brand-name">Job<span>Sphere</span></span>
+          </a>
+          <p class="footer-brand-desc">
+            The curated career platform built specifically for high-impact software developers, SREs, and technical leaders worldwide.
+          </p>
+          <div class="footer-status-pill">
+            <span class="status-dot"></span>
+            <span>All Platform Systems Operational</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">For Engineers</h4>
+          <ul class="footer-nav-list">
+            <li><a href="index.html#jobs" class="footer-link">Browse All Jobs</a></li>
+            <li><a href="index.html#companies" class="footer-link">Verified Companies</a></li>
+            <li><a href="index.html#salaries" class="footer-link">Salary Filters</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Directory</h4>
+          <ul class="footer-nav-list">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="index.html#companies" class="footer-link">Featured Companies</a></li>
+            <li><a href="index.html#why-us" class="footer-link">Why JobSphere</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-nav-list">
+            <li><a href="index.html#why-us" class="footer-link">About JobSphere</a></li>
+            <li><a href="index.html#companies" class="footer-link">Partner Workplaces</a></li>
+            <li><a href="index.html#jobs" class="footer-link">Tech Roles Feed</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter-col">
+          <h4 class="footer-col-title">Engineering Dispatch</h4>
+          <p class="footer-brand-desc">
+            Direct engineering opportunities with transparent compensation bands.
+          </p>
+          <a href="index.html#jobs" class="btn btn-primary btn-sm" style="margin-top: var(--space-3);">Explore Open Roles</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 JobSphere Inc. Built with semantic HTML5 and clean CSS3. All rights reserved.</p>
+        <p>Crafted for world-class software engineers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/companies.js"></script>
+  <script src="js/jobs.js"></script>
+  <script src="js/applications.js"></script>
+  <script src="js/job-details.js"></script>
+</body>
+</html>

@@ -108,7 +108,7 @@
       <div class="auth-divider">or register with email</div>
 
       <!-- Registration Form -->
-      <form class="auth-form" id="signup-form" action="index.html#welcome-new-user" method="GET">
+      <form class="auth-form" id="signup-form" action="index.html" method="GET">
 
         <div class="auth-form-row-2">
           <!-- Full Name -->
@@ -146,7 +146,8 @@
                 required
                 placeholder="developer@company.com"
                 class="auth-input"
-                autocomplete="email"
+                autocomplete="username"
+                spellcheck="false"
               >
             </div>
           </div>
@@ -254,68 +255,6 @@
     </footer>
 
   </main>
-
-  <script>
-    (function () {
-      const pwInput = document.getElementById('reg-password');
-      const pwToggle = document.getElementById('toggle-reg-pw');
-      const meter = document.getElementById('password-meter');
-      const strengthLabel = document.getElementById('strength-label');
-
-      if (pwInput && pwToggle) {
-        pwToggle.addEventListener('click', function () {
-          const showing = pwInput.type === 'text';
-          pwInput.type = showing ? 'password' : 'text';
-          pwToggle.setAttribute('aria-pressed', String(!showing));
-          pwToggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
-        });
-      }
-
-      if (pwInput && meter && strengthLabel) {
-        const labels = ['Enter password', 'Weak', 'Fair', 'Good', 'Strong'];
-        pwInput.addEventListener('input', function () {
-          const v = pwInput.value;
-          let score = 0;
-          if (v.length >= 8) score++;
-          if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
-          if (/\d/.test(v)) score++;
-          if (/[^A-Za-z0-9]/.test(v)) score++;
-          if (v.length > 0 && score === 0) score = 1;
-          meter.setAttribute('data-strength', String(score));
-          strengthLabel.textContent = labels[score];
-        });
-      }
-
-      const roleCandidate = document.getElementById('role-candidate');
-      const roleEmployer = document.getElementById('role-employer');
-      const nameLabel = document.getElementById('reg-name-label');
-      const nameInput = document.getElementById('reg-name');
-      const disciplineLabel = document.getElementById('reg-discipline-label');
-      const submitText = document.getElementById('signup-submit-text');
-
-      function updateRoleCopy() {
-        const isEmployer = roleEmployer && roleEmployer.checked;
-        if (nameLabel) nameLabel.textContent = isEmployer ? 'Hiring Lead / Company Name' : 'Full Name';
-        if (nameInput) nameInput.placeholder = isEmployer ? 'Priya Nair · Acme Cloud' : 'Alex Developer';
-        if (disciplineLabel) disciplineLabel.textContent = isEmployer ? 'Primary Hiring Focus' : 'Primary Specialization';
-        if (submitText) submitText.textContent = isEmployer ? 'Create Employer Account' : 'Create Developer Account';
-      }
-
-      if (roleCandidate && roleEmployer) {
-        roleCandidate.addEventListener('change', updateRoleCopy);
-        roleEmployer.addEventListener('change', updateRoleCopy);
-      }
-
-      const socialMsg = document.getElementById('social-status-msg');
-      document.querySelectorAll('[data-social]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (!socialMsg) return;
-          socialMsg.textContent = btn.getAttribute('data-social') + ' OAuth sign-up requires backend configuration. Please register with email below.';
-          socialMsg.hidden = false;
-        });
-      });
-    })();
-  </script>
 
 </body>
 </html>

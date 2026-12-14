@@ -80,7 +80,7 @@
       <div class="auth-divider">or sign in with email</div>
 
       <!-- Main Form -->
-      <form class="auth-form" id="login-form" action="index.html#logged-in" method="GET">
+      <form class="auth-form" id="login-form" action="index.html" method="GET">
 
         <!-- Email Input -->
         <div class="form-group">
@@ -97,7 +97,8 @@
               required
               placeholder="developer@company.com"
               class="auth-input"
-              autocomplete="email"
+              autocomplete="username"
+              spellcheck="false"
             >
           </div>
         </div>
@@ -190,70 +191,6 @@
     </footer>
 
   </main>
-
-  <script>
-    (function () {
-      const pwInput = document.getElementById('login-password');
-      const pwToggle = document.getElementById('toggle-login-pw');
-      if (pwInput && pwToggle) {
-        pwToggle.addEventListener('click', function () {
-          const showing = pwInput.type === 'text';
-          pwInput.type = showing ? 'password' : 'text';
-          pwToggle.setAttribute('aria-pressed', String(!showing));
-          pwToggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
-        });
-      }
-
-      const forgotBtn = document.getElementById('toggle-forgot-btn');
-      const closeForgotBtn = document.getElementById('close-forgot-btn');
-      const forgotPanel = document.getElementById('forgot-panel');
-      const sendResetBtn = document.getElementById('send-reset-btn');
-      const resetEmailInput = document.getElementById('reset-email-input');
-      const resetStatusMsg = document.getElementById('reset-status-msg');
-      const loginEmail = document.getElementById('login-email');
-
-      if (forgotBtn && forgotPanel) {
-        forgotBtn.addEventListener('click', function () {
-          const isHidden = forgotPanel.hidden;
-          forgotPanel.hidden = !isHidden;
-          forgotBtn.setAttribute('aria-expanded', String(isHidden));
-          if (isHidden && resetEmailInput) {
-            if (!resetEmailInput.value && loginEmail && loginEmail.value) {
-              resetEmailInput.value = loginEmail.value;
-            }
-            resetEmailInput.focus();
-          }
-        });
-      }
-
-      if (closeForgotBtn && forgotPanel && forgotBtn) {
-        closeForgotBtn.addEventListener('click', function () {
-          forgotPanel.hidden = true;
-          forgotBtn.setAttribute('aria-expanded', 'false');
-        });
-      }
-
-      if (sendResetBtn && resetEmailInput && resetStatusMsg) {
-        sendResetBtn.addEventListener('click', function () {
-          if (!resetEmailInput.value || !resetEmailInput.checkValidity()) {
-            resetEmailInput.reportValidity();
-            return;
-          }
-          resetStatusMsg.textContent = 'Password reset link prepared for ' + resetEmailInput.value + '.';
-          resetStatusMsg.hidden = false;
-        });
-      }
-
-      const socialMsg = document.getElementById('social-status-msg');
-      document.querySelectorAll('[data-social]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (!socialMsg) return;
-          socialMsg.textContent = btn.getAttribute('data-social') + ' OAuth sign-in requires backend configuration. Please continue with email below.';
-          socialMsg.hidden = false;
-        });
-      });
-    })();
-  </script>
 
 </body>
 </html>
